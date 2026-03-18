@@ -11,7 +11,7 @@ I am a passionate developer focused on building scalable, real-world solutions u
 * 🤖 Build AI/ML models for real-world applications
 * 📱 Develop cross-platform mobile apps using Flutter
 * 🌐 Design and develop modern web interfaces
-* 🧠 Explore emerging technologies like Blockchain & AR/VR
+* 🧠 Explore emerging technologies like Blockchain
 
 ---
 
