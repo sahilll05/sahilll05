@@ -293,7 +293,7 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
         for y in range(32, 290, 24)
     )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-label="{esc(name)} Developer Workspace">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="382" viewBox="0 0 880 382" role="img" aria-label="{esc(name)} Developer Workspace">
   <defs>
     <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{t["sky_top"]}"/>
@@ -327,10 +327,10 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
   </defs>
 
   <!-- Outer studio frame -->
-  <rect x="1" y="1" width="878" height="398" rx="10" fill="{t["wall"]}" stroke="{t["border"]}" stroke-width="2"/>
+  <rect x="1" y="1" width="878" height="380" rx="10" fill="{t["wall"]}" stroke="{t["border"]}" stroke-width="2"/>
   {wall_grid_lines}
   <!-- Floor -->
-  <rect x="2" y="292" width="876" height="106" rx="0" fill="{t["floor"]}"/>
+  <rect x="2" y="292" width="876" height="88" rx="0" fill="{t["floor"]}"/>
   <line x1="2" y1="292" x2="878" y2="292" stroke="{t["border"]}" stroke-width="2"/>
 
   <!-- Left Window -->
@@ -440,13 +440,6 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
   <rect x="574" y="247" width="6" height="10" rx="2" fill="none" stroke="#d97706" stroke-width="2"/>
   <rect x="561" y="232" width="2" height="7" fill="{t["muted"]}" class="steam1"/>
   <rect x="567" y="230" width="2" height="8" fill="{t["muted"]}" class="steam2"/>
-
-  <!-- Bottom studio footer bar -->
-  <rect x="28" y="344" width="824" height="36" rx="6" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-  <circle cx="46" cy="362" r="4" fill="{t["accent2"]}"/>
-  <text x="58" y="366" class="mono" font-size="10.5" fill="{t["text"]}">LIVE TELEMETRY</text>
-  <text x="172" y="366" class="mono" font-size="10.5" fill="{t["muted"]}">· {data["public_repos"]} REPOS · {data["contrib"]["total_year"]} CONTRIBUTIONS (1Y) · {len(data["languages"])} LANGUAGES</text>
-  <text x="836" y="366" text-anchor="end" class="mono" font-size="10.5" fill="{t["accent"]}">github.com/{esc(USERNAME)}</text>
 </svg>'''
 
 
@@ -457,17 +450,28 @@ def render_studio_about(data: dict[str, Any], theme_name: str) -> str:
     bio = user.get("bio") or "AI & ML Engineer | Security Researcher"
     heading = render_pixel_heading_inner("> WHOAMI", t)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="About {esc(name)}: {esc(bio)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="250" viewBox="0 0 880 250" role="img" aria-label="About {esc(name)}: {esc(bio)}">
   <style>
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
     .sans {{ font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }}
   </style>
   {heading}
-  <rect x="1" y="46" width="878" height="102" rx="8" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="2"/>
-  <text x="20" y="76" class="sans" font-size="20" font-weight="700" fill="{t["text"]}">{esc(name)}</text>
-  <text x="20" y="97" class="mono" font-size="11.5" fill="{t["muted"]}">{esc(bio)}</text>
-  <text x="20" y="116" class="mono" font-size="10.5" fill="{t["accent3"]}">@{esc(USERNAME)} · Building AI/ML, Security &amp; Verifiable Systems</text>
-  <text x="20" y="135" class="mono" font-size="10" fill="{t["dim"]}">FOCUS: Deep Learning · Remote Sensing · Medical AI · LLM Red-Teaming · On-Chain Attestations</text>
+  <rect x="1" y="46" width="878" height="202" rx="8" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="2"/>
+
+  <text x="28" y="88" class="sans" font-size="28" font-weight="700" fill="{t["text"]}">{esc(name)}</text>
+  <text x="852" y="85" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="{t["accent"]}">@{esc(USERNAME)}</text>
+  <text x="28" y="114" class="mono" font-size="14" fill="{t["accent3"]}">{esc(bio)}</text>
+
+  <text x="28" y="146" class="sans" font-size="13.5" fill="{t["muted"]}">Building scalable, verifiable AI systems, LLM security frameworks, and full-stack applications.</text>
+  <text x="28" y="168" class="sans" font-size="13.5" fill="{t["muted"]}">Researching deep learning, remote sensing, medical AI, and on-chain cryptographic attestations.</text>
+
+  <line x1="28" y1="188" x2="852" y2="188" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <text x="28" y="212" class="mono" font-size="11.5" font-weight="700" fill="{t["accent2"]}">FOCUS</text>
+  <text x="104" y="212" class="mono" font-size="11.5" fill="{t["text"]}">Deep Learning · Computer Vision · LLM Red-Teaming · Full-Stack &amp; Web3</text>
+
+  <text x="28" y="233" class="mono" font-size="11.5" font-weight="700" fill="{t["warn"]}">CONNECT</text>
+  <text x="104" y="233" class="mono" font-size="11.5" fill="{t["muted"]}">github.com/{esc(USERNAME)} · linkedin.com/in/sahilpowar05</text>
 </svg>'''
 
 
@@ -730,10 +734,10 @@ def main() -> None:
     data = fetch_github_data(USERNAME)
     mode = "dark"
 
-    (ASSETS_DIR / "dev-workspace.svg").write_text(
+    (ASSETS_DIR / "workspace.svg").write_text(
         render_pixel_room(data, mode), encoding="utf-8"
     )
-    (ASSETS_DIR / "whoami.svg").write_text(
+    (ASSETS_DIR / "about.svg").write_text(
         render_studio_about(data, mode), encoding="utf-8"
     )
     (ASSETS_DIR / "pixel-hud.svg").write_text(

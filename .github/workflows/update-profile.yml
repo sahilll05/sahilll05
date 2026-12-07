@@ -41,7 +41,7 @@ jobs:
           if [ -n "$(git status --porcelain assets/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/dev-workspace.svg assets/pixel-*.svg assets/whoami.svg
+            git add assets/workspace.svg assets/about.svg assets/pixel-*.svg
             git commit -m "chore: refresh profile stats [skip ci]"
             git pull --rebase
             git push
