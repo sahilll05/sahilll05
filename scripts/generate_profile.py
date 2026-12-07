@@ -303,7 +303,7 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
       <rect x="44" y="46" width="192" height="176" rx="2"/>
     </clipPath>
     <clipPath id="termClip">
-      <rect x="284" y="106" width="312" height="114"/>
+      <rect x="284" y="106" width="312" height="96"/>
     </clipPath>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
@@ -386,7 +386,7 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
   <circle cx="294" cy="94" r="3.5" fill="#ff5f56"/>
   <circle cx="306" cy="94" r="3.5" fill="#ffbd2e"/>
   <circle cx="318" cy="94" r="3.5" fill="#27c93f"/>
-  <text x="332" y="97.5" class="mono" font-size="9.5" fill="#8b949e">{esc(USERNAME)}@studio: ~/git-log</text>
+  <text x="332" y="97.5" class="mono" font-size="9.5" fill="#8b949e">{esc(USERNAME)}@dev: ~/git-log</text>
 
   <!-- Scrolling terminal commits -->
   <g clip-path="url(#termClip)">
@@ -395,10 +395,10 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
         {''.join(commit_lines_svg)}
       </g>
     </g>
-    <rect x="284" y="204" width="312" height="18" fill="{t["bg"]}" fill-opacity="0.95"/>
-    <text x="292" y="216" class="mono" font-size="10" fill="#3fb950">$ git status --short</text>
-    <rect x="416" y="207" width="7" height="11" fill="#3fb950" class="cursor"/>
   </g>
+  <rect x="284" y="203" width="312" height="21" fill="{t["bg"]}"/>
+  <text x="292" y="216" class="mono" font-size="10" fill="#3fb950">$ git status --short</text>
+  <rect x="416" y="207" width="7" height="11" fill="#3fb950" class="cursor"/>
   <!-- Monitor stand -->
   <rect x="424" y="238" width="32" height="22" fill="{t["border"]}"/>
   <rect x="396" y="256" width="88" height="7" rx="2" fill="{t["panel"]}"/>
@@ -744,7 +744,7 @@ def main() -> None:
     data = fetch_github_data(USERNAME)
     mode = "dark"
 
-    (ASSETS_DIR / "pixel-room.svg").write_text(
+    (ASSETS_DIR / "dev-workspace.svg").write_text(
         render_pixel_room(data, mode), encoding="utf-8"
     )
     (ASSETS_DIR / "studio-about.svg").write_text(

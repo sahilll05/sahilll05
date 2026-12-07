@@ -8,7 +8,7 @@
       <rect x="44" y="46" width="192" height="176" rx="2"/>
     </clipPath>
     <clipPath id="termClip">
-      <rect x="284" y="106" width="312" height="114"/>
+      <rect x="284" y="106" width="312" height="96"/>
     </clipPath>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
@@ -109,7 +109,7 @@
   <circle cx="294" cy="94" r="3.5" fill="#ff5f56"/>
   <circle cx="306" cy="94" r="3.5" fill="#ffbd2e"/>
   <circle cx="318" cy="94" r="3.5" fill="#27c93f"/>
-  <text x="332" y="97.5" class="mono" font-size="9.5" fill="#8b949e">sahilll05@studio: ~/git-log</text>
+  <text x="332" y="97.5" class="mono" font-size="9.5" fill="#8b949e">sahilll05@dev: ~/git-log</text>
 
   <!-- Scrolling terminal commits -->
   <g clip-path="url(#termClip)">
@@ -118,10 +118,10 @@
         <text x="0" y="0" font-size="10.5" fill="#79c0ff">SATHash</text><text x="86" y="0" font-size="10.5" fill="#7ee787">b7a6055</text><text x="138" y="0" font-size="10.5" fill="#e6edf3">Add evaluation script to…</text><text x="0" y="18" font-size="10.5" fill="#79c0ff">SATHash</text><text x="86" y="18" font-size="10.5" fill="#7ee787">c30d0ed</text><text x="138" y="18" font-size="10.5" fill="#e6edf3">Update model training co…</text><text x="0" y="36" font-size="10.5" fill="#79c0ff">CardioRetina</text><text x="86" y="36" font-size="10.5" fill="#7ee787">3ee144c</text><text x="138" y="36" font-size="10.5" fill="#e6edf3">fix(auth): case-insensit…</text><text x="0" y="54" font-size="10.5" fill="#79c0ff">CardioRetina</text><text x="86" y="54" font-size="10.5" fill="#7ee787">e415a5b</text><text x="138" y="54" font-size="10.5" fill="#e6edf3">feat(auth): add seed-adm…</text><text x="0" y="72" font-size="10.5" fill="#79c0ff">VAJRA</text><text x="86" y="72" font-size="10.5" fill="#7ee787">6c0b45c</text><text x="138" y="72" font-size="10.5" fill="#e6edf3">docs: align README with …</text><text x="0" y="90" font-size="10.5" fill="#79c0ff">VAJRA</text><text x="86" y="90" font-size="10.5" fill="#7ee787">b19039e</text><text x="138" y="90" font-size="10.5" fill="#e6edf3">refactor: move experimen…</text><text x="0" y="108" font-size="10.5" fill="#79c0ff">PRAMAN</text><text x="86" y="108" font-size="10.5" fill="#7ee787">c43948c</text><text x="138" y="108" font-size="10.5" fill="#e6edf3">ci: fix python ruff lint…</text><text x="0" y="126" font-size="10.5" fill="#79c0ff">PRAMAN</text><text x="86" y="126" font-size="10.5" fill="#7ee787">f9b8c12</text><text x="138" y="126" font-size="10.5" fill="#e6edf3">feat: add creator attrib…</text><text x="0" y="144" font-size="10.5" fill="#79c0ff">SATHash</text><text x="86" y="144" font-size="10.5" fill="#7ee787">b7a6055</text><text x="138" y="144" font-size="10.5" fill="#e6edf3">Add evaluation script to…</text><text x="0" y="162" font-size="10.5" fill="#79c0ff">SATHash</text><text x="86" y="162" font-size="10.5" fill="#7ee787">c30d0ed</text><text x="138" y="162" font-size="10.5" fill="#e6edf3">Update model training co…</text><text x="0" y="180" font-size="10.5" fill="#79c0ff">CardioRetina</text><text x="86" y="180" font-size="10.5" fill="#7ee787">3ee144c</text><text x="138" y="180" font-size="10.5" fill="#e6edf3">fix(auth): case-insensit…</text><text x="0" y="198" font-size="10.5" fill="#79c0ff">CardioRetina</text><text x="86" y="198" font-size="10.5" fill="#7ee787">e415a5b</text><text x="138" y="198" font-size="10.5" fill="#e6edf3">feat(auth): add seed-adm…</text><text x="0" y="216" font-size="10.5" fill="#79c0ff">VAJRA</text><text x="86" y="216" font-size="10.5" fill="#7ee787">6c0b45c</text><text x="138" y="216" font-size="10.5" fill="#e6edf3">docs: align README with …</text><text x="0" y="234" font-size="10.5" fill="#79c0ff">VAJRA</text><text x="86" y="234" font-size="10.5" fill="#7ee787">b19039e</text><text x="138" y="234" font-size="10.5" fill="#e6edf3">refactor: move experimen…</text><text x="0" y="252" font-size="10.5" fill="#79c0ff">PRAMAN</text><text x="86" y="252" font-size="10.5" fill="#7ee787">c43948c</text><text x="138" y="252" font-size="10.5" fill="#e6edf3">ci: fix python ruff lint…</text><text x="0" y="270" font-size="10.5" fill="#79c0ff">PRAMAN</text><text x="86" y="270" font-size="10.5" fill="#7ee787">f9b8c12</text><text x="138" y="270" font-size="10.5" fill="#e6edf3">feat: add creator attrib…</text>
       </g>
     </g>
-    <rect x="284" y="204" width="312" height="18" fill="#06080c" fill-opacity="0.95"/>
-    <text x="292" y="216" class="mono" font-size="10" fill="#3fb950">$ git status --short</text>
-    <rect x="416" y="207" width="7" height="11" fill="#3fb950" class="cursor"/>
   </g>
+  <rect x="284" y="203" width="312" height="21" fill="#06080c"/>
+  <text x="292" y="216" class="mono" font-size="10" fill="#3fb950">$ git status --short</text>
+  <rect x="416" y="207" width="7" height="11" fill="#3fb950" class="cursor"/>
   <!-- Monitor stand -->
   <rect x="424" y="238" width="32" height="22" fill="#1b222c"/>
   <rect x="396" y="256" width="88" height="7" rx="2" fill="#0a0d12"/>
