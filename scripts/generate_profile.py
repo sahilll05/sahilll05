@@ -737,7 +737,7 @@ def main() -> None:
     (ASSETS_DIR / "workspace.svg").write_text(
         render_pixel_room(data, mode), encoding="utf-8"
     )
-    (ASSETS_DIR / "about.svg").write_text(
+    (ASSETS_DIR / "bio.svg").write_text(
         render_studio_about(data, mode), encoding="utf-8"
     )
     (ASSETS_DIR / "pixel-hud.svg").write_text(
