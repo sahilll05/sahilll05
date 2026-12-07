@@ -1,6 +1,6 @@
 <img src="./assets/dev-workspace.svg" width="100%" alt="Sahil Powar's developer workspace" />
 
-<img src="./assets/studio-about.svg" width="100%" alt="About Sahil Powar: AI & ML Engineer | Security Researcher" />
+<img src="./assets/whoami.svg" width="100%" alt="About Sahil Powar: AI & ML Engineer | Security Researcher" />
 
 <img src="./assets/pixel-hud.svg" width="100%" alt="Contributions, public repositories, stars and best streak" />
 

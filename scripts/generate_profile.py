@@ -372,35 +372,31 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
   <rect x="200" y="198" width="6" height="12" rx="2" fill="#2ea043"/>
   <rect x="208" y="194" width="6" height="16" rx="2" fill="#3fb950"/>
 
-  <!-- Wall Nameplate -->
-  <rect x="272" y="30" width="336" height="32" rx="4" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-  <circle cx="288" cy="46" r="4" fill="{t["accent2"]}"/>
-  <text x="300" y="50" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(name)} · AI &amp; SEC LAB</text>
-  <text x="596" y="50" text-anchor="end" class="mono" font-size="10.5" fill="{t["accent"]}">@{esc(USERNAME)}</text>
-
   <!-- Main Monitor -->
-  <rect x="272" y="74" width="336" height="164" rx="6" fill="{t["panel"]}" stroke="{t["border_hi"]}" stroke-width="2"/>
-  <rect x="282" y="84" width="316" height="142" rx="3" fill="{t["bg"]}"/>
-  <!-- Terminal titlebar -->
-  <rect x="282" y="84" width="316" height="20" rx="2" fill="{t["panel"]}"/>
-  <circle cx="294" cy="94" r="3.5" fill="#ff5f56"/>
-  <circle cx="306" cy="94" r="3.5" fill="#ffbd2e"/>
-  <circle cx="318" cy="94" r="3.5" fill="#27c93f"/>
-  <text x="332" y="97.5" class="mono" font-size="9.5" fill="#8b949e">{esc(USERNAME)}@dev: ~/git-log</text>
+  <g transform="translate(0, -18)">
+    <rect x="272" y="74" width="336" height="164" rx="6" fill="{t["panel"]}" stroke="{t["border_hi"]}" stroke-width="2"/>
+    <rect x="282" y="84" width="316" height="142" rx="3" fill="{t["bg"]}"/>
+    <!-- Terminal titlebar -->
+    <rect x="282" y="84" width="316" height="20" rx="2" fill="{t["panel"]}"/>
+    <circle cx="294" cy="94" r="3.5" fill="#ff5f56"/>
+    <circle cx="306" cy="94" r="3.5" fill="#ffbd2e"/>
+    <circle cx="318" cy="94" r="3.5" fill="#27c93f"/>
+    <text x="332" y="97.5" class="mono" font-size="9.5" fill="#8b949e">{esc(USERNAME)}@dev: ~/git-log</text>
 
-  <!-- Scrolling terminal commits -->
-  <g clip-path="url(#termClip)">
-    <g transform="translate(292, 122)">
-      <g class="scroll mono">
-        {''.join(commit_lines_svg)}
+    <!-- Scrolling terminal commits -->
+    <g clip-path="url(#termClip)">
+      <g transform="translate(292, 122)">
+        <g class="scroll mono">
+          {''.join(commit_lines_svg)}
+        </g>
       </g>
     </g>
+    <rect x="284" y="203" width="312" height="21" fill="{t["bg"]}"/>
+    <text x="292" y="216" class="mono" font-size="10" fill="#3fb950">$ git status --short</text>
+    <rect x="416" y="207" width="7" height="11" fill="#3fb950" class="cursor"/>
   </g>
-  <rect x="284" y="203" width="312" height="21" fill="{t["bg"]}"/>
-  <text x="292" y="216" class="mono" font-size="10" fill="#3fb950">$ git status --short</text>
-  <rect x="416" y="207" width="7" height="11" fill="#3fb950" class="cursor"/>
   <!-- Monitor stand -->
-  <rect x="424" y="238" width="32" height="22" fill="{t["border"]}"/>
+  <rect x="424" y="220" width="32" height="40" fill="{t["border"]}"/>
   <rect x="396" y="256" width="88" height="7" rx="2" fill="{t["panel"]}"/>
 
   <!-- Right Bookshelf -->
@@ -459,41 +455,19 @@ def render_studio_about(data: dict[str, Any], theme_name: str) -> str:
     user = data["user"]
     name = user.get("name") or USERNAME
     bio = user.get("bio") or "AI & ML Engineer | Security Researcher"
-    top_langs = " · ".join(l for l, _ in data["languages"][:5]) or "Python · TypeScript · Solidity"
-    active_repo = data["featured"][-1]["name"] if data["featured"] else "PRAMAN"
-    featured_list = " · ".join(r["name"] for r in data["featured"])
+    heading = render_pixel_heading_inner("> WHOAMI", t)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="178" viewBox="0 0 880 178" role="img" aria-label="About {esc(name)}: {esc(bio)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="About {esc(name)}: {esc(bio)}">
   <style>
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
     .sans {{ font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }}
   </style>
-  <rect x="1" y="1" width="878" height="176" rx="10" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="2"/>
-  <rect x="1" y="1" width="878" height="32" rx="10" fill="{t["panel_alt"]}"/>
-  <rect x="1" y="20" width="878" height="13" fill="{t["panel_alt"]}"/>
-  <line x1="1" y1="33" x2="879" y2="33" stroke="{t["border"]}" stroke-width="1.5"/>
-
-  <text x="20" y="21" class="mono" font-size="11.5" font-weight="700" fill="{t["accent"]}">&gt; WHOAMI</text>
-
-  <!-- Left Identity Block -->
-  <rect x="20" y="50" width="60" height="60" rx="8" fill="{t["bg"]}" stroke="{t["accent"]}" stroke-width="2"/>
-  <text x="50" y="88" text-anchor="middle" class="mono" font-size="24" font-weight="800" fill="{t["accent"]}">SP</text>
-
-  <text x="96" y="72" class="sans" font-size="20" font-weight="700" fill="{t["text"]}">{esc(name)}</text>
-  <text x="96" y="92" class="mono" font-size="11.5" fill="{t["muted"]}">{esc(bio)}</text>
-  <text x="96" y="111" class="mono" font-size="10.5" fill="{t["accent3"]}">@{esc(USERNAME)} · Building AI/ML, Security &amp; Verifiable Systems</text>
-
-  <!-- Divider -->
-  <line x1="20" y1="126" x2="860" y2="126" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="4 4"/>
-
-  <!-- Structured Info Row -->
-  <text x="20" y="147" class="mono" font-size="10.5" font-weight="700" fill="{t["accent2"]}">STACK</text>
-  <text x="92" y="147" class="mono" font-size="10.5" fill="{t["text"]}">{esc(top_langs)}</text>
-
-  <text x="450" y="147" class="mono" font-size="10.5" font-weight="700" fill="{t["warn"]}">PROJECTS</text>
-  <text x="530" y="147" class="mono" font-size="10.5" fill="{t["text"]}">{esc(featured_list)}</text>
-
-  <text x="20" y="164" class="mono" font-size="10" fill="{t["dim"]}">FOCUS: Deep Learning · Remote Sensing · Medical AI · LLM Red-Teaming · On-Chain Attestations</text>
+  {heading}
+  <rect x="1" y="46" width="878" height="102" rx="8" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="2"/>
+  <text x="20" y="76" class="sans" font-size="20" font-weight="700" fill="{t["text"]}">{esc(name)}</text>
+  <text x="20" y="97" class="mono" font-size="11.5" fill="{t["muted"]}">{esc(bio)}</text>
+  <text x="20" y="116" class="mono" font-size="10.5" fill="{t["accent3"]}">@{esc(USERNAME)} · Building AI/ML, Security &amp; Verifiable Systems</text>
+  <text x="20" y="135" class="mono" font-size="10" fill="{t["dim"]}">FOCUS: Deep Learning · Remote Sensing · Medical AI · LLM Red-Teaming · On-Chain Attestations</text>
 </svg>'''
 
 
@@ -531,19 +505,23 @@ def render_pixel_hud(data: dict[str, Any], theme_name: str) -> str:
 PIXEL_FONT: dict[str, list[str]] = {
     ">": ["10000", "01000", "00100", "00010", "00100", "01000", "10000"],
     " ": ["000", "000", "000", "000", "000", "000", "000"],
+    "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+    "J": ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
+    "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+    "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
     "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
     "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
-    "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
-    "J": ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
-    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
-    "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
-    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    "W": ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
 }
 
 
-def render_pixel_header(title: str, _badge: str, theme_name: str) -> str:
-    t = THEMES[theme_name]
+def render_pixel_heading_inner(title: str, t: dict[str, Any]) -> str:
     px = 3
     cur_x = 4
     top_y = 9
@@ -560,9 +538,17 @@ def render_pixel_header(title: str, _badge: str, theme_name: str) -> str:
         cur_x += width_cols * px + 4
 
     line_start = cur_x + 14
+    return (
+        f'{"".join(glyphs)}\n'
+        f'  <line x1="{line_start}" y1="19" x2="876" y2="19" stroke="{t["border"]}" stroke-width="1.5" stroke-dasharray="6 6"/>'
+    )
+
+
+def render_pixel_header(title: str, _badge: str, theme_name: str) -> str:
+    t = THEMES[theme_name]
+    inner = render_pixel_heading_inner(title, t)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="38" viewBox="0 0 880 38" role="img" aria-label="{esc(title)}">
-  {''.join(glyphs)}
-  <line x1="{line_start}" y1="19" x2="876" y2="19" stroke="{t["border"]}" stroke-width="1.5" stroke-dasharray="6 6"/>
+  {inner}
 </svg>'''
 
 
@@ -747,7 +733,7 @@ def main() -> None:
     (ASSETS_DIR / "dev-workspace.svg").write_text(
         render_pixel_room(data, mode), encoding="utf-8"
     )
-    (ASSETS_DIR / "studio-about.svg").write_text(
+    (ASSETS_DIR / "whoami.svg").write_text(
         render_studio_about(data, mode), encoding="utf-8"
     )
     (ASSETS_DIR / "pixel-hud.svg").write_text(
