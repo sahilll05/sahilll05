@@ -602,32 +602,43 @@ def render_pixel_card(repo: dict[str, Any], index: int, theme_name: str) -> str:
 </svg>'''
 
 
-def render_studio_log(data: dict[str, Any], theme_name: str) -> str:
+def render_cyber_breach(data: dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
     contrib = data["contrib"]
     days = contrib["days"]
-    last_days = days[-182:] if len(days) >= 182 else days  # 26 weeks x 7 days
+    cols = 44
+    total_cells = cols * 7
 
-    # Pad to full weeks starting on Sunday
+    last_days = days[-total_cells:] if len(days) >= total_cells else days
     if last_days:
         first_dt = dt.date.fromisoformat(last_days[0]["date"])
-        # GitHub week starts on Sunday (weekday(): Mon=0..Sun=6 -> (weekday+1)%7)
         offset = (first_dt.weekday() + 1) % 7
         padded = ([{"date": "", "level": 0, "count": 0}] * offset) + last_days
     else:
-        padded = [{"date": "", "level": 0, "count": 0}] * 182
+        padded = [{"date": "", "level": 0, "count": 0}] * total_cells
+    if len(padded) > total_cells:
+        padded = padded[-total_cells:]
+    while len(padded) < total_cells:
+        padded.insert(0, {"date": "", "level": 0, "count": 0})
 
-    # Keep exact 26 columns if slightly longer
-    if len(padded) > 182:
-        padded = padded[-182:]
+    cell = 14
+    step = 18.8
+    start_x = 26
+    start_y = 54
 
-    cell = 13
-    step = 17
-    start_x = 42
-    start_y = 58
-    cells_svg: list[str] = []
-    month_labels: list[str] = []
-    seen_months: set[tuple[int, int]] = set()
+    base_cells: list[str] = []
+    active_cells: list[str] = []
+    col_anims: list[str] = []
+    green_shades = ["#0d1117", "#0e4429", "#006d32", "#26a641", "#39d353"]
+
+    for c in range(cols):
+        hit = 2.0 + (c / (cols - 1)) * 91.0
+        before = max(0.5, hit - 0.8)
+        after = min(96.5, hit + 1.2)
+        col_anims.append(
+            f".c{c}{{animation:b{c} 14s linear infinite}}"
+            f"@keyframes b{c}{{0%,{before:.1f}%{{opacity:1}}{after:.1f}%,96.8%{{opacity:0.14}}99.5%,100%{{opacity:1}}}}"
+        )
 
     for idx, d in enumerate(padded):
         col = idx // 7
@@ -635,96 +646,72 @@ def render_studio_log(data: dict[str, Any], theme_name: str) -> str:
         cx = start_x + col * step
         cy = start_y + row * step
         lvl = max(0, min(4, int(d["level"])))
-        fill = t["heat"][lvl]
-        cells_svg.append(
-            f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}" stroke="{t["border"]}" stroke-opacity="0.35" stroke-width="0.6"/>'
-        )
-        if row == 0 and d["date"]:
-            d_obj = dt.date.fromisoformat(d["date"])
-            ym = (d_obj.year, d_obj.month)
-            if ym not in seen_months:
-                seen_months.add(ym)
-                month_labels.append(
-                    f'<text x="{cx}" y="{start_y - 8}" class="mono" font-size="9.5" fill="{t["muted"]}">{d_obj.strftime("%b").upper()}</text>'
-                )
 
-    # Language bar at bottom
-    langs = data["languages"]
-    total_lang_repos = sum(cnt for _, cnt in langs) or 1
-    bar_x = 42
-    bar_w = 796
-    bar_y = 196
-    bar_segs: list[str] = []
-    legend_items: list[str] = []
-    cur_x = float(bar_x)
-    for i, (lname, cnt) in enumerate(langs[:6]):
-        seg_w = (cnt / total_lang_repos) * bar_w
-        if i == min(5, len(langs) - 1):
-            seg_w = (bar_x + bar_w) - cur_x
-        color = LANG_COLORS.get(lname, t["accent"])
-        bar_segs.append(
-            f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{max(2.0, seg_w):.1f}" height="8" fill="{color}"/>'
+        # Deep dark node base (visible once breached, or idle node if level 0)
+        base_fill = "#0a1019" if lvl == 0 else "#091512"
+        base_cells.append(
+            f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{base_fill}" stroke="#121a26" stroke-width="0.7"/>'
         )
-        cur_x += seg_w
+        if lvl > 0:
+            active_cells.append(
+                f'<rect class="c{col}" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{green_shades[lvl]}"/>'
+            )
 
-    lx = 42
-    for lname, cnt in langs[:6]:
-        pct = round((cnt / total_lang_repos) * 100)
-        color = LANG_COLORS.get(lname, t["accent"])
-        legend_items.append(
-            f'<circle cx="{lx}" cy="222" r="4" fill="{color}"/>'
-            f'<text x="{lx + 9}" y="225.5" class="mono" font-size="10" fill="{t["text"]}">{esc(lname)} {pct}%</text>'
-        )
-        lx += 126
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="222" viewBox="0 0 880 222" role="img" aria-label="Cyber Breach contribution scanner for @{esc(USERNAME)}">
+  <defs>
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#00f2fe" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#39d353" stop-opacity="0.9"/>
+    </linearGradient>
+    <style>
+      .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
+      .drone {{ animation: sweep 14s linear infinite; }}
+      .pulse {{ animation: beamPulse 0.9s ease-in-out infinite; }}
+      @keyframes sweep {{
+        0% {{ transform: translateX(18px); opacity: 1; }}
+        94% {{ transform: translateX(852px); opacity: 1; }}
+        97% {{ transform: translateX(876px); opacity: 0; }}
+        98% {{ transform: translateX(-20px); opacity: 0; }}
+        100% {{ transform: translateX(18px); opacity: 1; }}
+      }}
+      @keyframes beamPulse {{ 0%, 100% {{ opacity: 0.95; }} 50% {{ opacity: 0.45; }} }}
+      {''.join(col_anims)}
+    </style>
+  </defs>
 
-    # Right summary panel beside heatmap (x=495..840)
-    summary_x = 508
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="244" viewBox="0 0 880 244" role="img" aria-label="26 weeks of contributions, streak, and languages">
-  <style>
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
-  </style>
-  <rect x="1" y="1" width="878" height="242" rx="10" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="2"/>
+  <rect x="1" y="1" width="878" height="220" rx="8" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="2"/>
 
   <!-- Header -->
-  <text x="42" y="28" class="mono" font-size="12" font-weight="700" fill="{t["accent"]}">&gt; CONTRIBUTION LOG</text>
-  <text x="196" y="28" class="mono" font-size="10.5" fill="{t["muted"]}">· LAST 26 WEEKS</text>
-  <text x="838" y="28" text-anchor="end" class="mono" font-size="10.5" fill="{t["accent2"]}">{contrib["total_year"]} CONTRIBUTIONS IN THE LAST YEAR</text>
+  <circle cx="24" cy="26" r="3.5" fill="#00f2fe" class="pulse"/>
+  <text x="36" y="30" class="mono" font-size="11.5" font-weight="700" fill="#00f2fe">CYBER BREACH · @{esc(USERNAME.upper())}</text>
+  <text x="856" y="30" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="{t["warn"]}">NODES PWNED {contrib["total_year"]:,}</text>
 
-  <!-- Day labels -->
-  <text x="18" y="{start_y + 1 * step + 10}" class="mono" font-size="8.5" fill="{t["dim"]}">MON</text>
-  <text x="18" y="{start_y + 3 * step + 10}" class="mono" font-size="8.5" fill="{t["dim"]}">WED</text>
-  <text x="18" y="{start_y + 5 * step + 10}" class="mono" font-size="8.5" fill="{t["dim"]}">FRI</text>
+  <!-- Contribution Grid -->
+  {''.join(base_cells)}
+  {''.join(active_cells)}
 
-  {''.join(month_labels)}
-  {''.join(cells_svg)}
+  <!-- Cyber Payload Scanner Drone -->
+  <g class="drone">
+    <!-- Vertical firewall scan beam -->
+    <rect x="-18" y="{start_y - 4}" width="24" height="136" fill="url(#scanBeam)"/>
+    <line x1="6" y1="{start_y - 4}" x2="6" y2="{start_y + 132}" stroke="#00f2fe" stroke-width="1.5" class="pulse"/>
 
-  <!-- Right Streak Telemetry Card -->
-  <rect x="{summary_x}" y="56" width="330" height="118" rx="8" fill="{t["panel_alt"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-  <text x="{summary_x + 18}" y="80" class="mono" font-size="10" font-weight="700" fill="{t["muted"]}">STREAK TELEMETRY</text>
+    <!-- Packet trails -->
+    <rect x="-44" y="113" width="22" height="2.5" rx="1" fill="#00f2fe" fill-opacity="0.85"/>
+    <rect x="-34" y="120" width="14" height="2.5" rx="1" fill="#39d353" fill-opacity="0.85"/>
 
-  <text x="{summary_x + 18}" y="114" class="mono" font-size="24" font-weight="800" fill="{t["accent2"]}">{contrib["current_streak"]}d</text>
-  <text x="{summary_x + 18}" y="130" class="mono" font-size="9.5" fill="{t["muted"]}">CURRENT STREAK</text>
-
-  <line x1="{summary_x + 164}" y1="90" x2="{summary_x + 164}" y2="136" stroke="{t["border"]}" stroke-width="1"/>
-
-  <text x="{summary_x + 184}" y="114" class="mono" font-size="24" font-weight="800" fill="{t["accent3"]}">{contrib["best_streak"]}d</text>
-  <text x="{summary_x + 184}" y="130" class="mono" font-size="9.5" fill="{t["muted"]}">BEST STREAK</text>
-
-  <text x="{summary_x + 18}" y="158" class="mono" font-size="9.5" fill="{t["dim"]}">LESS</text>
-  <rect x="{summary_x + 54}" y="149" width="11" height="11" rx="2" fill="{t["heat"][0]}" stroke="{t["border"]}" stroke-width="0.6"/>
-  <rect x="{summary_x + 69}" y="149" width="11" height="11" rx="2" fill="{t["heat"][1]}"/>
-  <rect x="{summary_x + 84}" y="149" width="11" height="11" rx="2" fill="{t["heat"][2]}"/>
-  <rect x="{summary_x + 99}" y="149" width="11" height="11" rx="2" fill="{t["heat"][3]}"/>
-  <rect x="{summary_x + 114}" y="149" width="11" height="11" rx="2" fill="{t["heat"][4]}"/>
-  <text x="{summary_x + 132}" y="158" class="mono" font-size="9.5" fill="{t["dim"]}">MORE</text>
-
-  <!-- Language Bar -->
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="4" fill="{t["panel_alt"]}"/>
-  <clipPath id="langBarClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="4"/></clipPath>
-  <g clip-path="url(#langBarClip)">
-    {''.join(bar_segs)}
+    <!-- Stealth Cyber Node Core -->
+    <g transform="translate(0, 118)">
+      <polygon points="-14,-11 10,-15 22,0 10,15 -14,11 -6,0" fill="#7c3aed" stroke="#00f2fe" stroke-width="1.5"/>
+      <circle cx="1" cy="0" r="10" fill="#06080c" stroke="#00f2fe" stroke-width="1.8"/>
+      <text x="1" y="3.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="800" fill="#39d353">&gt;_</text>
+    </g>
   </g>
-  {''.join(legend_items)}
+
+  <!-- Bottom terminal footer -->
+  <text x="26" y="206" class="mono" font-size="9.5" fill="{t["dim"]}">&gt; PAYLOAD: ACTIVE EXPLOIT SWEEP // {cols} WEEKS INDEXED</text>
+  <text x="854" y="206" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="{t["accent2"]}">ACCESS: ROOT</text>
 </svg>'''
 
 
@@ -751,6 +738,9 @@ def main() -> None:
         (ASSETS_DIR / f"pixel-card-{idx}.svg").write_text(
             render_pixel_card(repo, idx, mode), encoding="utf-8"
         )
+    (ASSETS_DIR / "cyber-breach.svg").write_text(
+        render_cyber_breach(data, mode), encoding="utf-8"
+    )
 
     print(
         f"Generated profile SVGs for @{USERNAME} in {ASSETS_DIR} "
