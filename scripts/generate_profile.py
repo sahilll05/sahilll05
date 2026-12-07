@@ -471,7 +471,7 @@ def render_studio_about(data: dict[str, Any], theme_name: str) -> str:
   <text x="104" y="212" class="mono" font-size="11.5" fill="{t["text"]}">Deep Learning · Computer Vision · LLM Red-Teaming · Full-Stack &amp; Web3</text>
 
   <text x="28" y="233" class="mono" font-size="11.5" font-weight="700" fill="{t["warn"]}">CONNECT</text>
-  <text x="104" y="233" class="mono" font-size="11.5" fill="{t["muted"]}">github.com/{esc(USERNAME)} · linkedin.com/in/sahilpowar05</text>
+  <text x="104" y="233" class="mono" font-size="11.5" fill="{t["muted"]}">github.com/{esc(USERNAME)}</text>
 </svg>'''
 
 
