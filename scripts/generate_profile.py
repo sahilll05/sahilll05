@@ -40,11 +40,11 @@ LANG_COLORS: dict[str, str] = {
 
 THEMES: dict[str, dict[str, Any]] = {
     "dark": {
-        "bg": "#0d1117",
-        "panel": "#161b22",
-        "panel_alt": "#1c222b",
-        "border": "#30363d",
-        "border_hi": "#484f58",
+        "bg": "#06080c",
+        "panel": "#0a0d12",
+        "panel_alt": "#0d1117",
+        "border": "#1b222c",
+        "border_hi": "#283240",
         "text": "#e6edf3",
         "muted": "#8b949e",
         "dim": "#6e7681",
@@ -52,21 +52,21 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent2": "#3fb950",
         "accent3": "#d2a8ff",
         "warn": "#f2cc60",
-        "wall": "#141923",
-        "wall_grid": "#1a2130",
-        "floor": "#1b1f27",
-        "desk": "#3b2c22",
-        "desk_top": "#4e3a2d",
-        "desk_edge": "#2a1f18",
-        "shelf": "#362820",
-        "shelf_inner": "#231a15",
-        "sky_top": "#090f24",
-        "sky_bot": "#1b294b",
-        "cloud": "#33476b",
-        "city": "#0d1426",
+        "wall": "#080b10",
+        "wall_grid": "#0e131c",
+        "floor": "#05070a",
+        "desk": "#261b14",
+        "desk_top": "#33241b",
+        "desk_edge": "#1a120d",
+        "shelf": "#241913",
+        "shelf_inner": "#120d0a",
+        "sky_top": "#040814",
+        "sky_bot": "#0e1930",
+        "cloud": "#1d2c48",
+        "city": "#060a14",
         "win_lit": "#ffd571",
         "lamp_glow": "#fbbf24",
-        "heat": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
+        "heat": ["#0d1117", "#0e4429", "#006d32", "#26a641", "#39d353"],
         "is_dark": True,
     },
 }
@@ -379,10 +379,10 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
   <text x="596" y="50" text-anchor="end" class="mono" font-size="10.5" fill="{t["accent"]}">@{esc(USERNAME)}</text>
 
   <!-- Main Monitor -->
-  <rect x="272" y="74" width="336" height="164" rx="6" fill="{t["panel_alt"]}" stroke="{t["border_hi"]}" stroke-width="2"/>
-  <rect x="282" y="84" width="316" height="142" rx="3" fill="#0d1117"/>
+  <rect x="272" y="74" width="336" height="164" rx="6" fill="{t["panel"]}" stroke="{t["border_hi"]}" stroke-width="2"/>
+  <rect x="282" y="84" width="316" height="142" rx="3" fill="{t["bg"]}"/>
   <!-- Terminal titlebar -->
-  <rect x="282" y="84" width="316" height="20" rx="2" fill="#161b22"/>
+  <rect x="282" y="84" width="316" height="20" rx="2" fill="{t["panel"]}"/>
   <circle cx="294" cy="94" r="3.5" fill="#ff5f56"/>
   <circle cx="306" cy="94" r="3.5" fill="#ffbd2e"/>
   <circle cx="318" cy="94" r="3.5" fill="#27c93f"/>
@@ -395,13 +395,13 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
         {''.join(commit_lines_svg)}
       </g>
     </g>
-    <rect x="284" y="204" width="312" height="18" fill="#0d1117" fill-opacity="0.92"/>
+    <rect x="284" y="204" width="312" height="18" fill="{t["bg"]}" fill-opacity="0.95"/>
     <text x="292" y="216" class="mono" font-size="10" fill="#3fb950">$ git status --short</text>
     <rect x="416" y="207" width="7" height="11" fill="#3fb950" class="cursor"/>
   </g>
   <!-- Monitor stand -->
-  <rect x="424" y="238" width="32" height="22" fill="{t["border_hi"]}"/>
-  <rect x="396" y="256" width="88" height="7" rx="2" fill="{t["border"]}"/>
+  <rect x="424" y="238" width="32" height="22" fill="{t["border"]}"/>
+  <rect x="396" y="256" width="88" height="7" rx="2" fill="{t["panel"]}"/>
 
   <!-- Right Bookshelf -->
   <rect x="636" y="34" width="210" height="196" rx="4" fill="{t["shelf_inner"]}" stroke="{t["shelf"]}" stroke-width="4"/>
@@ -412,11 +412,11 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
     {''.join(books_svg)}
   </g>
   <!-- Bottom shelf items: mini server/cube + badge -->
-  <rect x="652" y="182" width="52" height="36" rx="2" fill="#161b22" stroke="{t["border_hi"]}" stroke-width="1.2"/>
+  <rect x="652" y="182" width="52" height="36" rx="2" fill="{t["bg"]}" stroke="{t["border_hi"]}" stroke-width="1.2"/>
   <circle cx="662" cy="192" r="2.5" fill="#3fb950"/>
   <circle cx="670" cy="192" r="2.5" fill="#58a6ff"/>
-  <rect x="658" y="202" width="40" height="3" fill="#30363d"/>
-  <rect x="658" y="208" width="28" height="3" fill="#30363d"/>
+  <rect x="658" y="202" width="40" height="3" fill="{t["border"]}"/>
+  <rect x="658" y="208" width="28" height="3" fill="{t["border"]}"/>
   <text x="720" y="196" class="mono" font-size="9.5" font-weight="700" fill="#f2cc60">AI · ML · SEC</text>
   <text x="720" y="211" class="mono" font-size="9" fill="#e6edf3">{len(data["languages"])} LANGUAGES</text>
 
@@ -434,10 +434,10 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
   <polygon points="98,180 120,180 126,192 92,192" fill="{t["accent"]}"/>
 
   <!-- Mechanical Keyboard + Mouse -->
-  <rect x="336" y="248" width="140" height="14" rx="2" fill="#21262d" stroke="{t["border_hi"]}" stroke-width="1.2"/>
-  <rect x="342" y="251" width="128" height="4" fill="#6e7681"/>
-  <rect x="342" y="257" width="90" height="3" fill="#8b949e"/>
-  <rect x="492" y="250" width="20" height="12" rx="4" fill="#30363d" stroke="{t["border_hi"]}" stroke-width="1"/>
+  <rect x="336" y="248" width="140" height="14" rx="2" fill="{t["bg"]}" stroke="{t["border_hi"]}" stroke-width="1.2"/>
+  <rect x="342" y="251" width="128" height="4" fill="{t["border_hi"]}"/>
+  <rect x="342" y="257" width="90" height="3" fill="{t["dim"]}"/>
+  <rect x="492" y="250" width="20" height="12" rx="4" fill="{t["panel"]}" stroke="{t["border_hi"]}" stroke-width="1"/>
 
   <!-- Coffee Mug + Steam -->
   <rect x="556" y="242" width="18" height="20" rx="2" fill="#d97706"/>
@@ -474,9 +474,6 @@ def render_studio_about(data: dict[str, Any], theme_name: str) -> str:
   <line x1="1" y1="33" x2="879" y2="33" stroke="{t["border"]}" stroke-width="1.5"/>
 
   <text x="20" y="21" class="mono" font-size="11.5" font-weight="700" fill="{t["accent"]}">&gt; WHOAMI</text>
-  <rect x="652" y="8" width="210" height="18" rx="4" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <circle cx="664" cy="17" r="3.5" fill="{t["accent2"]}"/>
-  <text x="674" y="20.5" class="mono" font-size="9.5" fill="{t["text"]}">SHIPPING: {esc(active_repo)}</text>
 
   <!-- Left Identity Block -->
   <rect x="20" y="50" width="60" height="60" rx="8" fill="{t["bg"]}" stroke="{t["accent"]}" stroke-width="2"/>
@@ -531,17 +528,41 @@ def render_pixel_hud(data: dict[str, Any], theme_name: str) -> str:
 </svg>'''
 
 
-def render_pixel_header(title: str, badge: str, theme_name: str) -> str:
+PIXEL_FONT: dict[str, list[str]] = {
+    ">": ["10000", "01000", "00100", "00010", "00100", "01000", "10000"],
+    " ": ["000", "000", "000", "000", "000", "000", "000"],
+    "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+    "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "J": ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
+    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+}
+
+
+def render_pixel_header(title: str, _badge: str, theme_name: str) -> str:
     t = THEMES[theme_name]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="48" viewBox="0 0 880 48" role="img" aria-label="{esc(title)}">
-  <style>
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
-  </style>
-  <rect x="1" y="1" width="878" height="46" rx="8" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="2"/>
-  <rect x="12" y="13" width="6" height="22" rx="1" fill="{t["accent"]}"/>
-  <text x="28" y="29" class="mono" font-size="14" font-weight="700" fill="{t["text"]}">{esc(title)}</text>
-  <rect x="742" y="12" width="124" height="24" rx="4" fill="{t["panel_alt"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="804" y="28" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{t["accent"]}">{esc(badge)}</text>
+    px = 3
+    cur_x = 4
+    top_y = 9
+    glyphs: list[str] = []
+    for ch in title.upper():
+        rows = PIXEL_FONT.get(ch, PIXEL_FONT[" "])
+        width_cols = len(rows[0])
+        for r_i, row in enumerate(rows):
+            for c_i, bit in enumerate(row):
+                if bit == "1":
+                    glyphs.append(
+                        f'<rect x="{cur_x + c_i * px}" y="{top_y + r_i * px}" width="{px}" height="{px}" fill="{t["accent2"]}"/>'
+                    )
+        cur_x += width_cols * px + 4
+
+    line_start = cur_x + 14
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="38" viewBox="0 0 880 38" role="img" aria-label="{esc(title)}">
+  {''.join(glyphs)}
+  <line x1="{line_start}" y1="19" x2="876" y2="19" stroke="{t["border"]}" stroke-width="1.5" stroke-dasharray="6 6"/>
 </svg>'''
 
 
@@ -740,7 +761,7 @@ def main() -> None:
         render_pixel_hud(data, mode), encoding="utf-8"
     )
     (ASSETS_DIR / "pixel-header.svg").write_text(
-        render_pixel_header("> FEATURED PROJECTS", "04 REPOSITORIES", mode),
+        render_pixel_header("> PROJECTS", "", mode),
         encoding="utf-8",
     )
     for idx, repo in enumerate(data["featured"]):

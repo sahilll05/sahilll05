@@ -1,9 +1,5 @@
 <img src="./assets/pixel-room.svg" width="100%" alt="Sahil Powar's pixel studio" />
 
-<sub>The window looks out over a pixel skyline; the monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
-
-<a href="https://github.com/sahilll05">GitHub</a> · <a href="https://www.linkedin.com/in/sahilpowar05">LinkedIn</a>
-
 <img src="./assets/studio-about.svg" width="100%" alt="About Sahil Powar: AI & ML Engineer | Security Researcher" />
 
 <img src="./assets/pixel-hud.svg" width="100%" alt="Contributions, public repositories, stars and best streak" />
