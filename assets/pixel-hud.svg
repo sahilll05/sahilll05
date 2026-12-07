@@ -7,7 +7,7 @@
     <rect x="1" y="1" width="206" height="90" rx="8" fill="#0a0d12" stroke="#1b222c" stroke-width="2"/>
     <rect x="2" y="2" width="204" height="4" rx="2" fill="#3fb950"/>
     <text x="16" y="26" class="mono" font-size="10" font-weight="700" fill="#8b949e">CONTRIBUTIONS (1Y)</text>
-    <text x="16" y="59" class="mono" font-size="26" font-weight="800" fill="#e6edf3">484</text>
+    <text x="16" y="59" class="mono" font-size="26" font-weight="800" fill="#e6edf3">486</text>
     <text x="16" y="78" class="mono" font-size="9.5" fill="#3fb950">LAST 365 DAYS</text>
   </g>
   <g transform="translate(224, 0)">
