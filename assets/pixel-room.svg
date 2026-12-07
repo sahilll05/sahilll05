@@ -172,6 +172,6 @@
   <rect x="28" y="344" width="824" height="36" rx="6" fill="#0a0d12" stroke="#1b222c" stroke-width="1.5"/>
   <circle cx="46" cy="362" r="4" fill="#3fb950"/>
   <text x="58" y="366" class="mono" font-size="10.5" fill="#e6edf3">LIVE TELEMETRY</text>
-  <text x="172" y="366" class="mono" font-size="10.5" fill="#8b949e">· 34 REPOS · 482 CONTRIBUTIONS (1Y) · 6 LANGUAGES</text>
+  <text x="172" y="366" class="mono" font-size="10.5" fill="#8b949e">· 34 REPOS · 483 CONTRIBUTIONS (1Y) · 6 LANGUAGES</text>
   <text x="836" y="366" text-anchor="end" class="mono" font-size="10.5" fill="#58a6ff">github.com/sahilll05</text>
 </svg>
