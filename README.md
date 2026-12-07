@@ -1,4 +1,4 @@
-<img src="./assets/pixel-room.svg" width="100%" alt="Sahil Powar's pixel studio" />
+<img src="./assets/pixel-room.svg" width="100%" alt="Sahil Powar's developer workspace" />
 
 <img src="./assets/studio-about.svg" width="100%" alt="About Sahil Powar: AI & ML Engineer | Security Researcher" />
 

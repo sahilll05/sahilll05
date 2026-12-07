@@ -1,4 +1,4 @@
-name: Update Pixel Studio Profile
+name: Update Profile SVGs
 
 on:
   schedule:
@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate Pixel Studio SVGs
+      - name: Generate Profile SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
@@ -42,7 +42,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/pixel-*.svg assets/studio-about.svg
-            git commit -m "chore: refresh pixel studio profile stats [skip ci]"
+            git commit -m "chore: refresh profile stats [skip ci]"
             git pull --rebase
             git push
           else

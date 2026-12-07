@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Self-contained Pixel Studio SVG generator for Sahil Powar (@sahilll05).
-Generates dark and light theme SVGs in ./assets/ using live GitHub data
+Self-contained GitHub profile SVG generator for Sahil Powar (@sahilll05).
+Generates dark theme SVGs in ./assets/ using live GitHub data
 with zero external service dependencies.
 """
 
@@ -74,7 +74,7 @@ THEMES: dict[str, dict[str, Any]] = {
 
 def fetch_url(url: str, accept: str = "application/vnd.github+json") -> str:
     headers = {
-        "User-Agent": "sahilll05-pixel-studio-generator",
+        "User-Agent": "sahilll05-profile-svg-generator",
         "Accept": accept,
     }
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
@@ -293,7 +293,7 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
         for y in range(32, 290, 24)
     )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-label="{esc(name)} Pixel Studio">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-label="{esc(name)} Developer Workspace">
   <defs>
     <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{t["sky_top"]}"/>
@@ -375,7 +375,7 @@ def render_pixel_room(data: dict[str, Any], theme_name: str) -> str:
   <!-- Wall Nameplate -->
   <rect x="272" y="30" width="336" height="32" rx="4" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.5"/>
   <circle cx="288" cy="46" r="4" fill="{t["accent2"]}"/>
-  <text x="300" y="50" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(name)} · PIXEL STUDIO</text>
+  <text x="300" y="50" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(name)} · AI &amp; SEC LAB</text>
   <text x="596" y="50" text-anchor="end" class="mono" font-size="10.5" fill="{t["accent"]}">@{esc(USERNAME)}</text>
 
   <!-- Main Monitor -->
@@ -740,13 +740,6 @@ def render_studio_log(data: dict[str, Any], theme_name: str) -> str:
 
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    for stale in ASSETS_DIR.glob("*-light.svg"):
-        stale.unlink()
-    for stale in ASSETS_DIR.glob("*-dark.svg"):
-        stale.unlink()
-    stale_log = ASSETS_DIR / "studio-log.svg"
-    if stale_log.exists():
-        stale_log.unlink()
 
     data = fetch_github_data(USERNAME)
     mode = "dark"
@@ -770,7 +763,7 @@ def main() -> None:
         )
 
     print(
-        f"Generated dark Pixel Studio SVGs for @{USERNAME} in {ASSETS_DIR} "
+        f"Generated profile SVGs for @{USERNAME} in {ASSETS_DIR} "
         f"({data['public_repos']} repos, {data['contrib']['total_year']} contributions)."
     )
 
