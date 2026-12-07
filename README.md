@@ -1,60 +1,16 @@
-# Hi 👋, I'm Sahil Powar
+<img src="./assets/pixel-room.svg" width="100%" alt="Sahil Powar's pixel studio" />
 
-🎓 AI & ML Undergraduate | 💻 App Developer | 🚀 Tech Enthusiast
+<sub>The window looks out over a pixel skyline; the monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
 
-I am a passionate developer focused on building scalable, real-world solutions using **Artificial Intelligence, Machine Learning, and Full-Stack Development**. I enjoy transforming ideas into impactful products that solve meaningful problems.
+<a href="https://github.com/sahilll05">GitHub</a> · <a href="https://www.linkedin.com/in/sahilpowar05">LinkedIn</a>
 
----
+<img src="./assets/studio-about.svg" width="100%" alt="About Sahil Powar: AI & ML Engineer | Security Researcher" />
 
-## 🔥 What I Do
+<img src="./assets/pixel-hud.svg" width="100%" alt="Contributions, public repositories, stars and best streak" />
 
-* 🤖 Build AI/ML models for real-world applications
-* 📱 Develop cross-platform mobile apps using Flutter
-* 🌐 Design and develop modern web interfaces
-* 🧠 Explore emerging technologies like Blockchain
+<img src="./assets/pixel-header.svg" width="100%" alt="Featured Projects" />
 
----
+<a href="https://github.com/sahilll05/SATHash"><img src="./assets/pixel-card-0.svg" width="49%" alt="SATHash: Self-supervised deep hashing for large-scale Sentinel-2 satellite image retrieval." /></a> <a href="https://github.com/sahilll05/CardioRetina"><img src="./assets/pixel-card-1.svg" width="49%" alt="CardioRetina: CardioRetina AI exploits human retina window to assess cardiovascular disease risk and detect diabetic retinopathy." /></a>
+<a href="https://github.com/sahilll05/VAJRA"><img src="./assets/pixel-card-2.svg" width="49%" alt="VAJRA: An automated LLM red-teaming framework featuring mechanical ground-truth verification." /></a> <a href="https://github.com/sahilll05/PRAMAN"><img src="./assets/pixel-card-3.svg" width="49%" alt="PRAMAN: Privacy-first verifiable AI media protocol anchoring calibrated deepfake detection verdicts to Base Sepolia." /></a>
 
-## 🚀 Current Projects
-
-* 🛰️ **Disaster Risk Monitoring using Satellite Imagery**
-  → AI-based system for analyzing environmental risks using remote sensing data
-
-* 🔐 **AI-Driven Identity Risk Scoring System**
-  → Adaptive access control using ML-based risk evaluation
-
-* 🆘 **Women Safety SOS App**
-  → Emergency alert system with real-time location sharing and offline support
-
----
-
-## 🛠️ Tech Stack
-
-* **Languages:** Python, Java, SQL, JavaScript
-* **Frameworks & Tools:** Flutter, Spring Boot, TensorFlow, OpenCV
-* **Databases:** MySQL, PostgreSQL
-* **Other:** Git, Figma, Firebase
-
----
-
-## 📈 What I'm Learning
-
-* Advanced Machine Learning & Deep Learning
-* Scalable System Design
-
----
-
-## 🎯 Goals
-
-* Build industry-level AI products
-* Contribute to impactful open-source projects
-
----
-
-## 📫 Connect With Me
-
-* 💼 LinkedIn: www.linkedin.com/in/sahilpowar05
-
----
-
-⭐ *"Building technology that makes a difference."*
+<img src="./assets/github-snake-dark.svg" width="100%" alt="GitHub contribution snake" />

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="156" viewBox="0 0 432 156" role="img" aria-label="PRAMAN: Privacy-first verifiable AI media protocol anchoring calibrated deepfake detection verdicts to Base Sepolia via Ethereum Attestation Service (EAS).">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect x="1" y="1" width="430" height="154" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <rect x="2" y="2" width="428" height="4" rx="2" fill="#AA6746"/>
+
+  <!-- Repo Index & Name -->
+  <text x="18" y="34" class="mono" font-size="11" font-weight="700" fill="#6e7681">04/</text>
+  <text x="44" y="34" class="mono" font-size="15" font-weight="700" fill="#58a6ff">PRAMAN</text>
+
+  <!-- Language Badge -->
+  <rect x="316" y="17" width="98" height="22" rx="4" fill="#1c222b" stroke="#30363d" stroke-width="1"/>
+  <circle cx="328" cy="28" r="4" fill="#AA6746"/>
+  <text x="338" y="31.5" class="mono" font-size="10" font-weight="600" fill="#e6edf3">Solidity</text>
+
+  <!-- Description -->
+  <text x="18" y="68" class="sans" font-size="12" fill="#8b949e">Privacy-first verifiable AI media protocol anchoring</text>
+<text x="18" y="85" class="sans" font-size="12" fill="#8b949e">calibrated deepfake detection verdicts to Base Sepolia</text>
+<text x="18" y="102" class="sans" font-size="12" fill="#8b949e">via Ethereum Attestation Service (EAS).</text>
+
+  <!-- Footer meta -->
+  <line x1="18" y1="122" x2="414" y2="122" stroke="#30363d" stroke-width="1"/>
+  <text x="18" y="140" class="mono" font-size="10.5" fill="#8b949e">★ 0   ⑂ 0</text>
+  <text x="414" y="140" text-anchor="end" class="mono" font-size="10" fill="#3fb950">VIEW REPO →</text>
+</svg>
